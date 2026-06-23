@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mawi Mount Water — Pure. Powerful. Perfected by Nature.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#07090B;
+    --panel:#0E1310;
+    --panel-2:#0B0D0C;
+    --gold:#C9A769;
+    --gold-bright:#E4C989;
+    --parchment:#E8E2D3;
+    --slate:#6B7570;
+    --steel:#8A98A0;
+    --line: rgba(201,167,105,0.18);
+    --line-soft: rgba(232,226,211,0.08);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Cormorant',serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+    color:var(--parchment);
+  }
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  img{display:block; max-width:100%;}
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== topographic contour texture ===== */
+  .contours{
+    position:absolute; inset:0;
+    pointer-events:none;
+    opacity:0.5;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(7,9,11,0.0);
+    backdrop-filter:none;
+    transition:background 0.4s ease, backdrop-filter 0.4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(7,9,11,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    max-width:1240px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Cormorant', serif;
+    font-size:22px;
+    letter-spacing:0.06em;
+    font-weight:500;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .logo span{
+    font-family:'Inter',sans-serif;
+    font-size:9px;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    font-weight:500;
+    text-transform:uppercase;
+  }
+  .navlinks{
+    display:flex; gap:40px;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .navlinks a{
+    opacity:0.75;
+    transition:opacity .25s ease, color .25s ease;
+    position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a:hover{opacity:1; color:var(--gold);}
+  .nav-cta{
+    border:1px solid var(--line);
+    padding:10px 22px;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    transition:all .3s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{
+    background:var(--gold);
+    color:var(--ink);
+    border-color:var(--gold);
+  }
+  .navtoggle{display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:200;}
+  .navtoggle span{width:24px; height:1px; background:var(--parchment);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,167,105,0.10), transparent 60%),
+      var(--ink);
+  }
+  .hero-contours{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:1600px;
+    opacity:0.35;
+    z-index:0;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1240px;
+    margin:0 auto;
+    width:100%;
+    padding:160px 32px 0;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    align-items:center;
+    gap:40px;
+  }
+  .hero-copy .eyebrow{margin-bottom:22px; display:block;}
+  .hero h1{
+    font-size:clamp(40px, 6vw, 74px);
+    line-height:1.04;
+    font-weight:500;
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-bright);
+    font-weight:400;
+  }
+  .hero p.lede{
+    font-size:17px;
+    line-height:1.7;
+    color:var(--steel);
+    max-width:420px;
+    margin-bottom:38px;
+  }
+  .hero-actions{display:flex; gap:18px; flex-wrap:wrap;}
+
+  .btn-primary{
+    background:var(--gold);
+    color:var(--ink);
+    padding:15px 32px;
+    font-size:12px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    font-weight:500;
+    display:inline-block;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-1px);}
+
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--parchment);
+    padding:15px 32px;
+    font-size:12px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    display:inline-block;
+    transition:border-color .3s ease, color .3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  .hero-art{
+    position:relative;
+  }
+  .hero-art img{
+    width:100%;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,0.6));
+  }
+
+  .hero-scroll{
+    position:absolute;
+    bottom:36px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center;
+    gap:10px;
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--slate);
+    z-index:2;
+  }
+  .hero-scroll .line{
+    width:1px; height:34px;
+    background:linear-gradient(to bottom, var(--gold), transparent);
+    animation:scrolldrop 2.2s ease-in-out infinite;
+  }
+  @keyframes scrolldrop{
+    0%{opacity:0.2; transform:scaleY(0.4);}
+    50%{opacity:1; transform:scaleY(1);}
+    100%{opacity:0.2; transform:scaleY(0.4);}
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{position:relative; padding:120px 0;}
+  .section-head{
+    max-width:680px;
+    margin-bottom:64px;
+  }
+  .section-head .eyebrow{margin-bottom:18px; display:block;}
+  .section-head h2{
+    font-size:clamp(30px,4vw,46px);
+    line-height:1.12;
+    font-weight:500;
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--steel);
+    font-size:16px;
+    line-height:1.7;
+    max-width:560px;
+  }
+  .divider{
+    height:1px;
+    background:var(--line-soft);
+    max-width:1240px;
+    margin:0 auto;
+  }
+
+  /* ===== SOURCE ===== */
+  .source{background:var(--panel);}
+  .source-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:center;
+  }
+  .source-img{
+    position:relative;
+    overflow:hidden;
+    aspect-ratio:560/768;
+  }
+  .source-img img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .source-list{display:flex; flex-direction:column;}
+  .source-item{
+    padding:28px 0;
+    border-bottom:1px solid var(--line-soft);
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:22px;
+  }
+  .source-item:first-child{padding-top:0;}
+  .source-item:last-child{border-bottom:none;}
+  .source-icon{
+    width:44px; height:44px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+  }
+  .source-icon svg{width:20px; height:20px;}
+  .source-item h3{font-size:21px; font-weight:500; margin-bottom:8px;}
+  .source-item p{color:var(--steel); font-size:14.5px; line-height:1.65;}
+
+  /* ===== COLLECTION (ascent through 4 tiers) ===== */
+  .collection{background:var(--ink);}
+  .collection-intro{text-align:center; max-width:720px; margin:0 auto 80px;}
+  .collection-intro .eyebrow{display:block; margin-bottom:18px;}
+  .collection-intro h2{font-size:clamp(30px,4vw,46px);}
+
+  .tier{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    padding:56px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .tier:first-of-type{border-top:none;}
+  .tier:nth-of-type(even) .tier-art{order:2;}
+  .tier-meta{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+  .tier-num{font-family:'Cormorant',serif; font-style:italic; color:var(--gold); font-size:15px;}
+  .tier-tag{
+    font-size:10px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--slate); border:1px solid var(--line-soft); padding:5px 12px; border-radius:20px;
+  }
+  .tier h3{font-size:clamp(26px,3vw,36px); margin-bottom:14px; font-weight:500;}
+  .tier .tier-vector{
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);
+    margin-bottom:16px; display:block;
+  }
+  .tier p{color:var(--steel); font-size:15.5px; line-height:1.75; max-width:460px;}
+  .tier-art{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 45%, rgba(201,167,105,0.08), transparent 65%);
+  }
+  .tier-art .bottle-crop{
+    height:90%;
+    width:auto;
+    object-fit:contain;
+    filter:drop-shadow(0 20px 40px rgba(0,0,0,0.55));
+  }
+
+  /* ===== LINEUP STRIP ===== */
+  .lineup-strip{background:var(--panel-2); padding:90px 0;}
+  .lineup-strip img{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .lineup-caption{
+    text-align:center; margin-top:34px;
+    color:var(--slate); font-size:13px; letter-spacing:0.05em;
+  }
+
+  /* ===== PRESTIGE ===== */
+  .prestige{
+    background:var(--ink);
+    position:relative;
+  }
+  .prestige-grid{
+    display:grid;
+    grid-template-columns:1fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  .prestige-copy .eyebrow{display:block; margin-bottom:18px;}
+  .prestige h2{font-size:clamp(32px,4.4vw,50px); line-height:1.1; margin-bottom:24px;}
+  .prestige-specs{
+    list-style:none;
+    margin-top:32px;
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .prestige-specs li{
+    display:flex; gap:16px; align-items:baseline;
+    font-size:15px; color:var(--parchment); border-bottom:1px solid var(--line-soft); padding-bottom:16px;
+  }
+  .prestige-specs li:last-child{border-bottom:none;}
+  .prestige-specs .dot{color:var(--gold); font-size:18px; line-height:1;}
+  .prestige-img{
+    position:relative;
+  }
+  .prestige-img img{width:100%; filter:drop-shadow(0 30px 60px rgba(0,0,0,0.6));}
+
+  /* ===== B2B / TRADE ===== */
+  .trade{background:var(--panel);}
+  .trade-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .trade-card{
+    background:var(--panel);
+    padding:44px 36px;
+    transition:background .3s ease;
+  }
+  .trade-card:hover{background:var(--panel-2);}
+  .trade-card .num{
+    font-family:'Cormorant',serif; font-style:italic; color:var(--gold);
+    font-size:14px; display:block; margin-bottom:24px;
+  }
+  .trade-card h3{font-size:22px; margin-bottom:12px; font-weight:500;}
+  .trade-card p{color:var(--steel); font-size:14.5px; line-height:1.7;}
+
+  .trade-pathway{margin-top:80px;}
+  .pathway-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:40px; flex-wrap:wrap; gap:12px;}
+  .pathway-head h3{font-size:24px; font-weight:500;}
+  .pathway-head span{color:var(--slate); font-size:13px;}
+  .pathway-stages{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .pstage{
+    border:1px solid var(--line-soft);
+    padding:30px 26px;
+    position:relative;
+  }
+  .pstage .stagenum{
+    color:var(--gold); font-family:'Cormorant',serif; font-style:italic; font-size:14px; display:block; margin-bottom:14px;
+  }
+  .pstage h4{font-size:18px; font-weight:500; margin-bottom:10px;}
+  .pstage p{color:var(--steel); font-size:13.5px; line-height:1.6;}
+
+  /* ===== DEMAND LOOP ===== */
+  .demand{background:var(--ink); text-align:center;}
+  .demand-loops{
+    display:flex; justify-content:center; gap:0; margin:64px auto 0; max-width:680px;
+    position:relative;
+  }
+  .loop-circle{
+    width:280px; height:280px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:30px;
+  }
+  .loop-circle:first-child{margin-right:-70px;}
+  .loop-circle h4{font-size:21px; margin-bottom:10px; font-weight:500;}
+  .loop-circle p{font-size:13.5px; color:var(--steel); line-height:1.6;}
+  .loop-circle.gold{border-color:var(--gold);}
+  .loop-circle.gold h4{color:var(--gold-bright);}
+
+  /* ===== INVESTOR SNAPSHOT ===== */
+  .investor{background:var(--panel);}
+  .investor-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .stat-cell{
+    background:var(--panel-2);
+    padding:32px 28px;
+  }
+  .stat-cell .val{
+    font-family:'Cormorant',serif; font-size:38px; color:var(--gold-bright); font-weight:500; display:block; line-height:1.1;
+  }
+  .stat-cell .label{
+    font-size:11.5px; letter-spacing:0.06em; color:var(--slate); margin-top:8px; display:block;
+  }
+  .investor-note{
+    margin-top:28px; font-size:12.5px; color:var(--slate); line-height:1.7; max-width:520px;
+  }
+  .timeline-mini{display:flex; flex-direction:column; gap:0;}
+  .tl-row{
+    display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line-soft);
+    font-size:14px;
+  }
+  .tl-row:first-child{padding-top:0;}
+  .tl-row span:first-child{color:var(--steel);}
+  .tl-row span:last-child{color:var(--parchment); font-weight:400;}
+
+  /* ===== CONTACT ===== */
+  .contact{background:var(--ink);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    gap:70px;
+  }
+  .contact-info h2{font-size:clamp(30px,4vw,44px); margin-bottom:22px;}
+  .contact-info p{color:var(--steel); font-size:15.5px; line-height:1.75; max-width:420px; margin-bottom:40px;}
+  .contact-people{display:flex; flex-direction:column; gap:26px;}
+  .person{border-top:1px solid var(--line-soft); padding-top:20px;}
+  .person h4{font-size:18px; font-weight:500; margin-bottom:4px;}
+  .person .role{font-size:12.5px; color:var(--gold); letter-spacing:0.04em; margin-bottom:6px; display:block;}
+  .person .phone{font-size:14px; color:var(--steel);}
+
+  form.cform{display:flex; flex-direction:column; gap:22px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate);}
+  .field input, .field select, .field textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    padding:10px 2px;
+    transition:border-color .3s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:rgba(232,226,211,0.3);}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--gold);
+  }
+  .field select{appearance:none;}
+  .field select option{background:var(--panel); color:var(--parchment);}
+  .field textarea{resize:vertical; min-height:90px;}
+
+  .cform .submit-btn{
+    background:var(--gold);
+    color:var(--ink);
+    border:none;
+    padding:16px 32px;
+    font-size:12px;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    font-weight:500;
+    cursor:pointer;
+    margin-top:8px;
+    transition:background .3s ease, transform .3s ease;
+    align-self:flex-start;
+  }
+  .cform .submit-btn:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .cform .submit-btn:disabled{opacity:0.6; cursor:not-allowed; transform:none;}
+
+  .form-status{
+    font-size:13.5px;
+    color:var(--gold-bright);
+    min-height:20px;
+  }
+  .form-status.error{color:#d98c7a;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--panel-2);
+    border-top:1px solid var(--line-soft);
+    padding:60px 0 36px;
+  }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:40px;
+    padding-bottom:40px; border-bottom:1px solid var(--line-soft);
+  }
+  .footer-logo{font-family:'Cormorant',serif; font-size:24px; margin-bottom:12px;}
+  .footer-tag{color:var(--slate); font-size:13px; max-width:280px; line-height:1.6;}
+  .footer-cols{display:flex; gap:64px; flex-wrap:wrap;}
+  .footer-col h5{
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; font-weight:500;
+  }
+  .footer-col a, .footer-col p{
+    display:block; font-size:13.5px; color:var(--steel); margin-bottom:10px;
+  }
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; padding-top:28px; flex-wrap:wrap; gap:12px;
+    font-size:11.5px; color:var(--slate);
+  }
+
+  /* ===== UTIL ===== */
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px){
+    .navlinks{display:none;}
+    .navtoggle{display:flex;}
+    .hero-inner{grid-template-columns:1fr; padding-top:130px; text-align:left;}
+    .hero-art{order:-1; max-width:380px; margin:0 auto 20px;}
+    .source-grid{grid-template-columns:1fr;}
+    .source-img{aspect-ratio:16/10;}
+    .tier{grid-template-columns:1fr; gap:30px;}
+    .tier:nth-of-type(even) .tier-art{order:0;}
+    .tier-art{aspect-ratio:16/10;}
+    .prestige-grid{grid-template-columns:1fr;}
+    .prestige-img{order:-1; max-width:320px; margin:0 auto;}
+    .trade-grid{grid-template-columns:1fr;}
+    .pathway-stages{grid-template-columns:1fr;}
+    .investor-grid{grid-template-columns:1fr; gap:40px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .loop-circle{width:220px; height:220px;}
+    .loop-circle:first-child{margin-right:-40px;}
+    .footer-top{flex-direction:column;}
+  }
+
+  @media (max-width: 600px){
+    .wrap, section .wrap{padding:0 22px;}
+    .hero h1{font-size:38px;}
+    section{padding:80px 0;}
+    .stat-grid{grid-template-columns:1fr;}
+    .demand-loops{flex-direction:column; align-items:center; gap:20px;}
+    .loop-circle:first-child{margin-right:0;}
+    .hero{min-height:auto; padding-bottom:60px;}
+    .hero-inner{padding-top:110px;}
+    .hero-scroll{display:none;}
+    .tier{padding:36px 0;}
+    .tier-art{aspect-ratio:4/3; max-width:280px; margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header id="siteHeader">
+  <nav>
+    <div class="logo">MAWI <span>Mount Water</span></div>
+    <div class="navlinks">
+      <a href="#source">Source</a>
+      <a href="#collection">Collection</a>
+      <a href="#prestige">Prestige</a>
+      <a href="#trade">Trade</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Enquire</a>
+    <div class="navtoggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+</header>
+
+<!-- mobile menu -->
+<div id="mobileMenu" style="position:fixed; inset:0; background:var(--ink); z-index:150; display:none; flex-direction:column; align-items:center; justify-content:center; gap:32px;">
+  <a href="#source" class="mobile-link" style="font-family:'Cormorant',serif; font-size:28px;">Source</a>
+  <a href="#collection" class="mobile-link" style="font-family:'Cormorant',serif; font-size:28px;">Collection</a>
+  <a href="#prestige" class="mobile-link" style="font-family:'Cormorant',serif; font-size:28px;">Prestige</a>
+  <a href="#trade" class="mobile-link" style="font-family:'Cormorant',serif; font-size:28px;">Trade</a>
+  <a href="#contact" class="mobile-link" style="font-family:'Cormorant',serif; font-size:28px;">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <svg class="hero-contours" id="contourSvg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C9A769" stroke-width="1">
+      <path d="M100,700 Q400,500 800,560 T1500,650" opacity="0.5"/>
+      <path d="M50,640 Q420,440 820,500 T1550,580" opacity="0.4"/>
+      <path d="M0,580 Q440,380 840,440 T1600,510" opacity="0.3"/>
+      <path d="M150,760 Q400,600 800,630 T1480,720" opacity="0.45"/>
+      <path d="M200,820 Q420,680 800,700 T1450,790" opacity="0.3"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy reveal in">
+      <span class="eyebrow">Premium Hydration · Est. Chhattisgarh</span>
+      <h1>Pure. Powerful.<br>Perfected <em>by Nature.</em></h1>
+      <p class="lede">A new paradigm in premium hydration — drawn from protected mountain sources and engineered into four functional waters, from everyday mineral to 24K gold infusion.</p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">Explore the Collection</a>
+        <a href="#trade" class="btn-ghost">Trade &amp; Hospitality</a>
+      </div>
+    </div>
+    <div class="hero-art reveal in">
+      <img src="assets/hero_bottles.png" alt="Mawi Mount Water Silver Water and 24K Gold Water bottles">
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- ===== SOURCE ===== -->
+<section class="source" id="source">
+  <div class="wrap">
+    <div class="source-grid">
+      <div class="source-img reveal">
+        <img src="assets/mountain_source.png" alt="Misted mountain valley and river — the source region of Mawi Mount Water">
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:48px;">
+          <span class="eyebrow">The Source of Excellence</span>
+          <h2>Drawn from where the mountain still decides.</h2>
+        </div>
+        <div class="source-list">
+          <div class="source-item reveal">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 19l6-10 4 6 2-3 6 7H3z"/></svg>
+            </div>
+            <div>
+              <h3>The Vision</h3>
+              <p>Establishing a new paradigm in the premium hydration startup ecosystem — water treated as engineered material, not commodity.</p>
+            </div>
+          </div>
+          <div class="source-item reveal">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V9l5-3 5 3v4l5-3v10H4z"/><path d="M9 21v-5h4v5"/></svg>
+            </div>
+            <div>
+              <h3>The Facility</h3>
+              <p>A state-of-the-art manufacturing plant strategically located in Chhattisgarh, marrying pristine natural sourcing with advanced bottling capabilities.</p>
+            </div>
+          </div>
+          <div class="source-item reveal">
+            <div class="source-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c2 4 5 6 5 10a5 5 0 01-10 0c0-4 3-6 5-10z"/></svg>
+            </div>
+            <div>
+              <h3>The Ethos</h3>
+              <p>100% pure water, naturally sourced, eco-friendly, and quality assured — at every stage from spring to seal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COLLECTION — ascent through the 4 tiers ===== -->
+<section class="collection" id="collection">
+  <div class="wrap">
+    <div class="collection-intro reveal">
+      <span class="eyebrow">Beyond Purity — The Functional Luxury Collection</span>
+      <h2>Four waters. Four wellness vectors.</h2>
+    </div>
+
+    <div class="tier reveal">
+      <div class="tier-copy">
+        <div class="tier-meta"><span class="tier-num">I.</span><span class="tier-tag">Everyday Maintenance</span></div>
+        <span class="tier-vector">Foundational Balance</span>
+        <h3>Mineral Water</h3>
+        <p>The foundation of pure hydration. Natural minerals balanced for life, replenishing essential nutrients for daily physiological equilibrium — engineered in a crystal-cut decanter silhouette inspired by the Mawi peaks.</p>
+      </div>
+      <div class="tier-art">
+        <img class="bottle-crop" src="assets/bottle_mineral.png" alt="Mawi Mineral Water crystal-cut decanter">
+      </div>
+    </div>
+
+    <div class="tier reveal">
+      <div class="tier-copy">
+        <div class="tier-meta"><span class="tier-num">II.</span><span class="tier-tag">Internal Balance</span></div>
+        <span class="tier-vector">Internal Detoxification</span>
+        <h3>Black Alkaline Water</h3>
+        <p>pH enhanced for deep detox and systemic bodily balance. Black Alkaline actively alters pH levels to flush toxins and restore alkalinity, housed in a matte obsidian bottle built for daily ritual.</p>
+      </div>
+      <div class="tier-art">
+        <img class="bottle-crop" src="assets/bottle_black.png" alt="Mawi Black Alkaline Water matte bottle">
+      </div>
+    </div>
+
+    <div class="tier reveal">
+      <div class="tier-copy">
+        <div class="tier-meta"><span class="tier-num">III.</span><span class="tier-tag">External Defense</span></div>
+        <span class="tier-vector">System Defense</span>
+        <h3>Silver Water</h3>
+        <p>Colloidal silver infused for an active, daily immunity boost. Silver Water utilizes colloidal silver properties specifically engineered to support the body's external defenses.</p>
+      </div>
+      <div class="tier-art">
+        <img class="bottle-crop" src="assets/bottle_silver.png" alt="Mawi Silver Water bottle">
+      </div>
+    </div>
+
+    <div class="tier reveal">
+      <div class="tier-copy">
+        <div class="tier-meta"><span class="tier-num">IV.</span><span class="tier-tag">Acute Enhancement</span></div>
+        <span class="tier-vector">Radiant Output</span>
+        <h3>24K Gold Water</h3>
+        <p>Pure 24K gold infused for unparalleled energy and vitality. Gold Water leverages genuine gold infusion to drive peak energy and radiant output, finished in a luminous gold vessel.</p>
+      </div>
+      <div class="tier-art">
+        <img class="bottle-crop" src="assets/bottle_gold.png" alt="Mawi 24K Gold Water bottle">
+      </div>
+    </div>
+  </div>
+
+  <div class="lineup-strip">
+    <div class="wrap" style="display:flex; flex-direction:column; align-items:center;">
+      <img src="assets/lineup_bottles.png" alt="The full Mawi Mount Water collection: Mineral, Black Alkaline, Silver, and 24K Gold Water" class="reveal">
+      <p class="lineup-caption reveal">Mineral Water · Black Alkaline Water · Silver Water · 24K Gold Water</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRESTIGE ===== -->
+<section class="prestige" id="prestige">
+  <div class="wrap">
+    <div class="prestige-grid">
+      <div class="prestige-copy reveal">
+        <span class="eyebrow">The Pinnacle of Opulence</span>
+        <h2>Bespoke crystal-cut architecture, 24K gold infused.</h2>
+        <p style="color:var(--steel); font-size:15.5px; line-height:1.75; max-width:460px;">Our most exclusive expression: hand-finished decanters with cut-crystal faceting and genuine gold infusion, reserved for the highest tier of private clients and partners.</p>
+        <ul class="prestige-specs">
+          <li><span class="dot">●</span><span>Bespoke crystal-cut decanter architecture</span></li>
+          <li><span class="dot">●</span><span>Genuine 24K gold infusion in every bottle</span></li>
+          <li><span class="dot">●</span><span>Available in highly exclusive 250ml, 500ml &amp; 1L variants</span></li>
+        </ul>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn-primary">Request Private Access</a>
+        </div>
+      </div>
+      <div class="prestige-img reveal">
+        <img src="assets/crystal_decanters.png" alt="Mawi Mount Water bespoke crystal-cut 24K gold infused decanters">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRADE / B2B ===== -->
+<section class="trade" id="trade">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tailored for the Top Tier</span>
+      <h2>Brand equity, supplied as infrastructure.</h2>
+      <p>A fully customisable B2B platform for hospitality groups, airlines, and automotive partners who need water that carries their own identity as well as ours.</p>
+    </div>
+
+    <div class="trade-grid reveal">
+      <div class="trade-card">
+        <span class="num">01</span>
+        <h3>The Vessel</h3>
+        <p>Premium 350ml glass and matte bottle options, sized for in-room, in-flight, and in-cabin service.</p>
+      </div>
+      <div class="trade-card">
+        <span class="num">02</span>
+        <h3>The Identity</h3>
+        <p>Precision 3D-printed labels and bespoke wood caps for a tactile, organic finish that signals craft, not mass production.</p>
+      </div>
+      <div class="trade-card">
+        <span class="num">03</span>
+        <h3>The Partnership</h3>
+        <p>Co-branded custom stickers seamlessly integrating client identities, with paper-and-silver protective packaging shields.</p>
+      </div>
+    </div>
+
+    <div class="trade-pathway reveal">
+      <div class="pathway-head">
+        <h3>Capturing the Affluent Consumer</h3>
+        <span>5-Year Strategic Tender Strategy</span>
+      </div>
+      <div class="pathway-stages">
+        <div class="pstage">
+          <span class="stagenum">Stage 1</span>
+          <h4>Aviation Integration</h4>
+          <p>Securing multi-year tenders initiated via DGCA-targeted rollout among domestic networks, scaling to international Dreamliner &amp; Boeing Business Class routes.</p>
+        </div>
+        <div class="pstage">
+          <span class="stagenum">Stage 2</span>
+          <h4>Hospitality Placements</h4>
+          <p>Exclusive hydration partnerships listed into 5-Star Luxury Hotels, backed by premium refinement to align with high-end guest expectations.</p>
+        </div>
+        <div class="pstage">
+          <span class="stagenum">Stage 3</span>
+          <h4>Automotive Exclusivity</h4>
+          <p>Premium refinement to align with high-end Automotive Showrooms, matching the aesthetic of the vehicles on display.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEMAND LOOP ===== -->
+<section class="demand">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin:0 auto 0; text-align:center;">
+      <span class="eyebrow" style="display:block;">Sustained Demand Generation</span>
+      <h2>A closed loop between trade and consumer.</h2>
+    </div>
+    <div class="demand-loops reveal">
+      <div class="loop-circle">
+        <h4>Retailer Loyalty</h4>
+        <p>Driving grassroots push marketing &amp; in-store displays through tactical targeted couponing directly to our retail partners.</p>
+      </div>
+      <div class="loop-circle gold">
+        <h4>Digital Amplification</h4>
+        <p>High-impact social media partnerships and celebrating our tier-up partners, generating a reciprocal digital marketing loop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INVESTOR SNAPSHOT ===== -->
+<section class="investor" id="investor">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Startup Investor Bond</span>
+      <h2>A transparent return structure.</h2>
+      <p>Key terms from our current 24-month bond instrument, summarised for prospective partners. Full terms are shared directly during diligence.</p>
+    </div>
+    <div class="investor-grid">
+      <div class="stat-grid reveal">
+        <div class="stat-cell">
+          <span class="val">₹10,00,000</span>
+          <span class="label">Initial Capital</span>
+        </div>
+        <div class="stat-cell">
+          <span class="val">24 Months</span>
+          <span class="label">Bond Duration</span>
+        </div>
+        <div class="stat-cell">
+          <span class="val">2.5%</span>
+          <span class="label">Upward Monthly Yield (25,000 INR direct payout)</span>
+        </div>
+        <div class="stat-cell">
+          <span class="val">₹16,00,000</span>
+          <span class="label">Total Value Generated</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="timeline-mini">
+          <div class="tl-row"><span>Baseline secured principal</span><span>₹10,00,000</span></div>
+          <div class="tl-row"><span>Total profit earned (24 mo.)</span><span>₹6,00,000</span></div>
+          <div class="tl-row"><span>End of bond — principal returned</span><span>Full ₹10,00,000</span></div>
+          <div class="tl-row"><span>Peak accumulated profit</span><span>₹6,00,000</span></div>
+        </div>
+        <p class="investor-note">Figures reflect the structure presented in our investor materials and are illustrative of the current bond instrument terms. This is not financial advice — prospective partners should review full documentation and consult their own advisors before committing capital.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow" style="display:block; margin-bottom:18px;">Connect With Our Team</span>
+        <h2>Secure your position in the next era of premium hydration.</h2>
+        <p>Whether you're a hospitality partner, a trade buyer, or a prospective investor — tell us what you need and the right person on our team will follow up directly.</p>
+        <div class="contact-people">
+          <div class="person">
+            <h4>Ishan Kumar</h4>
+            <span class="role">Media &amp; Digital Branding Lead</span>
+            <span class="phone">+91 82929 29549</span>
+          </div>
+          <div class="person">
+            <h4>Samiksha Dhakad</h4>
+            <span class="role">Chief Administrative</span>
+            <span class="phone">+91 82530 12548</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="cform" id="enquiryForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">Full Name</label>
+              <input type="text" id="fname" name="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" name="email" placeholder="you@company.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="fphone">Phone</label>
+              <input type="tel" id="fphone" name="phone" placeholder="+91 ...">
+            </div>
+            <div class="field">
+              <label for="finterest">I'm Interested As</label>
+              <select id="finterest" name="interest" required>
+                <option value="" disabled selected>Select one</option>
+                <option value="consumer">Consumer / Retail Buyer</option>
+                <option value="hospitality">Hospitality / Aviation / Automotive (Trade)</option>
+                <option value="investor">Investor</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" name="message" placeholder="Tell us a little about what you're looking for..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">Send Enquiry</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">MAWI</div>
+        <p class="footer-tag">Pure. Powerful. Perfected by Nature. Premium hydration, engineered from mountain source to final seal.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#source">The Source</a>
+          <a href="#collection">The Collection</a>
+          <a href="#prestige">Prestige Tier</a>
+          <a href="#trade">Trade &amp; Hospitality</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#investor">Investor Relations</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h5>Reach Us</h5>
+          <p>Ishan Kumar — +91 82929 29549</p>
+          <p>Samiksha Dhakad — +91 82530 12548</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Mawi Mount Water. All rights reserved.</span>
+      <span>Manufactured in Chhattisgarh, India.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  });
+
+  // Mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  navToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.display = menuOpen ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.style.display = 'none';
+    });
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  revealEls.forEach(el => obs.observe(el));
+
+  // Parallax contour lines in hero (subtle, respects reduced motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced){
+    window.addEventListener('scroll', () => {
+      const svg = document.getElementById('contourSvg');
+      const y = window.scrollY;
+      svg.style.transform = `translate(-50%, ${y * 0.08}px)`;
+    });
+  }
+
+  // Contact form handling (client-side, no backend — shows confirmation state)
+  const form = document.getElementById('enquiryForm');
+  const statusEl = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const interest = form.interest.value;
+    const message = form.message.value.trim();
+
+    if(!name || !email || !interest || !message){
+      statusEl.textContent = 'Please fill in all required fields.';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!emailPattern.test(email)){
+      statusEl.textContent = 'Please enter a valid email address.';
+      statusEl.classList.add('error');
+      return;
+    }
+
+    statusEl.classList.remove('error');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Simulate submission. In production, replace this block with a fetch()
+    // call to your form backend (e.g. Formspree, a serverless function, or
+    // your own API endpoint) using the same field values collected above.
+    setTimeout(() => {
+      statusEl.textContent = `Thank you, ${name.split(' ')[0]} — your enquiry has been received. Our team will reach out within 1–2 business days.`;
+      submitBtn.textContent = 'Send Enquiry';
+      submitBtn.disabled = false;
+      form.reset();
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
